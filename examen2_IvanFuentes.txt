@@ -1,0 +1,2135 @@
+mysql> prompt (IvanFuentes en:\d\\\D) mysql> 
+PROMPT set to '(IvanFuentes en:\d\\\D) mysql> '
+(IvanFuentes en:(none)\Fri May 20 13:32:28 2022) mysql> drop database if exists examen2IBFT;
+Query OK, 0 rows affected, 1 warning (0.01 sec)
+
+(IvanFuentes en:(none)\Fri May 20 13:34:36 2022) mysql> create database examen2IBFt;
+Query OK, 1 row affected (0.01 sec)
+
+(IvanFuentes en:(none)\Fri May 20 13:34:54 2022) mysql> use examen2ibft;
+Database changed
+(IvanFuentes en:examen2ibft\Fri May 20 13:36:26 2022) mysql> source C:\Users\Baruch\Downloads\datos_examen2.sql
+Query OK, 0 rows affected (0.01 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.01 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected, 6 warnings (0.07 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 118 rows affected (0.01 sec)
+Records: 118  Duplicates: 0  Warnings: 0
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.03 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 32 rows affected (0.00 sec)
+Records: 32  Duplicates: 0  Warnings: 0
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.03 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 500 rows affected (0.01 sec)
+Records: 500  Duplicates: 0  Warnings: 0
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.02 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 2456 rows affected (0.05 sec)
+Records: 2456  Duplicates: 0  Warnings: 0
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected, 1 warning (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 13:37:41 2022) mysql> show tables;
++-----------------------+
+| Tables_in_examen2ibft |
++-----------------------+
+| autos                 |
+| estados               |
+| libros                |
+| municipios            |
++-----------------------+
+4 rows in set (0.00 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 13:37:55 2022) mysql> create table peliculas(
+    -> id int unsigned not null auto_increment primary key,
+    -> titulo varchar(200) not null unique,
+    -> anio char(4));
+Query OK, 0 rows affected (0.04 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 13:42:01 2022) mysql> create table generos(
+    -> id int unsigned not null auto_increment primary key,
+    -> nombre varchar(100) not null unique
+    -> );
+Query OK, 0 rows affected (0.04 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 13:42:49 2022) mysql> create table peli_genero(
+    -> id_peli int unsigned not null,
+    -> id_genero int unsigned not null,
+    -> primary key(id_peli, id_genero),
+    -> constraint fk_peli_t foreign key(id_peli) references peliculas(id),
+    -> constraint fk_genero_t foreign key(id_genero) references generos(id)
+    -> );
+Query OK, 0 rows affected (0.05 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 13:45:15 2022) mysql> desc peliculas;
++--------+--------------+------+-----+---------+----------------+
+| Field  | Type         | Null | Key | Default | Extra          |
++--------+--------------+------+-----+---------+----------------+
+| id     | int unsigned | NO   | PRI | NULL    | auto_increment |
+| titulo | varchar(200) | NO   | UNI | NULL    |                |
+| anio   | char(4)      | YES  |     | NULL    |                |
++--------+--------------+------+-----+---------+----------------+
+3 rows in set (0.02 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 13:45:24 2022) mysql> desc generos;
++--------+--------------+------+-----+---------+----------------+
+| Field  | Type         | Null | Key | Default | Extra          |
++--------+--------------+------+-----+---------+----------------+
+| id     | int unsigned | NO   | PRI | NULL    | auto_increment |
+| nombre | varchar(100) | NO   | UNI | NULL    |                |
++--------+--------------+------+-----+---------+----------------+
+2 rows in set (0.00 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 13:45:46 2022) mysql> desc peli_genero;
++-----------+--------------+------+-----+---------+-------+
+| Field     | Type         | Null | Key | Default | Extra |
++-----------+--------------+------+-----+---------+-------+
+| id_peli   | int unsigned | NO   | PRI | NULL    |       |
+| id_genero | int unsigned | NO   | PRI | NULL    |       |
++-----------+--------------+------+-----+---------+-------+
+2 rows in set (0.00 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 13:46:11 2022) mysql> insert into generos(nombre) values('Aventura'),
+    -> ('Thriller'),
+    -> ('Sci-Fi'),
+    -> ('Fantasia'),
+    -> ('Drama'),
+    -> ('Romance'),
+    -> ('Comedia');
+Query OK, 7 rows affected (0.02 sec)
+Records: 7  Duplicates: 0  Warnings: 0
+
+(IvanFuentes en:examen2ibft\Fri May 20 13:49:20 2022) mysql> insert into peliculas(nombre, anio) values
+    -> ('Supernova',2000),
+    -> ('Jumanji',1995),
+    -> ('28 days',2000),
+    -> ('Ordinary Miracle', 1978),
+    -> ('Our family wedding', 2010);
+ERROR 1054 (42S22): Unknown column 'nombre' in 'field list'
+(IvanFuentes en:examen2ibft\Fri May 20 13:51:34 2022) mysql> insert into peliculas(titulo, anio) values
+    -> ('Supernova',2000),
+    -> ('Jumanji',1995),
+    -> ('28 days',2000),
+    -> ('Ordinary Miracle', 1978),
+    -> ('Our family wedding', 2010);
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+(IvanFuentes en:examen2ibft\Fri May 20 13:51:53 2022) mysql> select * from peliculas;
++----+--------------------+------+
+| id | titulo             | anio |
++----+--------------------+------+
+|  1 | Supernova          | 2000 |
+|  2 | Jumanji            | 1995 |
+|  3 | 28 days            | 2000 |
+|  4 | Ordinary Miracle   | 1978 |
+|  5 | Our family wedding | 2010 |
++----+--------------------+------+
+5 rows in set (0.00 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 13:52:08 2022) mysql> select * from generos;
++----+----------+
+| id | nombre   |
++----+----------+
+|  1 | Aventura |
+|  7 | Comedia  |
+|  5 | Drama    |
+|  4 | Fantasia |
+|  6 | Romance  |
+|  3 | Sci-Fi   |
+|  2 | Thriller |
++----+----------+
+7 rows in set (0.01 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 13:52:15 2022) mysql> insert into peli_genero values 
+    -> (1,1),
+    -> (1,2),
+    -> (1,3),
+    -> (2,1),
+    -> (2,4),
+    -> (3,5),
+    -> (4,4),
+    -> (4,6),
+    -> (5,7);
+Query OK, 9 rows affected (0.01 sec)
+Records: 9  Duplicates: 0  Warnings: 0
+
+(IvanFuentes en:examen2ibft\Fri May 20 13:55:04 2022) mysql> select * from peli_genero;
++---------+-----------+
+| id_peli | id_genero |
++---------+-----------+
+|       1 |         1 |
+|       2 |         1 |
+|       1 |         2 |
+|       1 |         3 |
+|       2 |         4 |
+|       4 |         4 |
+|       3 |         5 |
+|       4 |         6 |
+|       5 |         7 |
++---------+-----------+
+9 rows in set (0.00 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 13:55:29 2022) mysql> select p.titulo, 
+    -> p.anio as año,
+    -> group_concat(g.nombre) as generos
+    -> from peliculas as p
+    -> join peli_genero as pg on pg.id_peli= p.id
+    -> join generos as g on pg.id_genero = g.id
+    -> group by 1;
++--------------------+------+--------------------------+
+| titulo             | año  | generos                  |
++--------------------+------+--------------------------+
+| 28 days            | 2000 | Drama                    |
+| Jumanji            | 1995 | Aventura,Fantasia        |
+| Ordinary Miracle   | 1978 | Fantasia,Romance         |
+| Our family wedding | 2010 | Comedia                  |
+| Supernova          | 2000 | Aventura,Thriller,Sci-Fi |
++--------------------+------+--------------------------+
+5 rows in set (0.01 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 13:58:31 2022) mysql> select p.titulo, 
+    -> p.anio as año,
+    -> group_concat(g.nombre separator ' | ' ) as generos
+    -> from peliculas as p
+    -> join peli_genero as pg on pg.id_peli= p.id
+    -> join generos as g on pg.id_genero = g.id
+    -> group by 1;
++--------------------+------+------------------------------+
+| titulo             | año  | generos                      |
++--------------------+------+------------------------------+
+| 28 days            | 2000 | Drama                        |
+| Jumanji            | 1995 | Aventura | Fantasia          |
+| Ordinary Miracle   | 1978 | Fantasia | Romance           |
+| Our family wedding | 2010 | Comedia                      |
+| Supernova          | 2000 | Aventura | Thriller | Sci-Fi |
++--------------------+------+------------------------------+
+5 rows in set (0.00 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 13:59:11 2022) mysql> select p.titulo, 
+    -> p.anio as año,
+    -> group_concat(g.nombre separator ' | ' ) as generos
+    -> from peliculas as p
+    -> join peli_genero as pg on pg.id_peli= p.id
+    -> join generos as g on pg.id_genero = g.id
+    -> group by 1
+    -> order by p.id;
++--------------------+------+------------------------------+
+| titulo             | año  | generos                      |
++--------------------+------+------------------------------+
+| Supernova          | 2000 | Aventura | Thriller | Sci-Fi |
+| Jumanji            | 1995 | Aventura | Fantasia          |
+| 28 days            | 2000 | Drama                        |
+| Ordinary Miracle   | 1978 | Fantasia | Romance           |
+| Our family wedding | 2010 | Comedia                      |
++--------------------+------+------------------------------+
+5 rows in set (0.00 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 13:59:25 2022) mysql> show tables;
++-----------------------+
+| Tables_in_examen2ibft |
++-----------------------+
+| autos                 |
+| estados               |
+| generos               |
+| libros                |
+| municipios            |
+| peli_genero           |
+| peliculas             |
++-----------------------+
+7 rows in set (0.01 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 14:00:07 2022) mysql> select count(*) from autos;
++----------+
+| count(*) |
++----------+
+|      118 |
++----------+
+1 row in set (0.02 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 14:00:17 2022) mysql> desc autos;
++--------+---------------+------+-----+---------+-------+
+| Field  | Type          | Null | Key | Default | Extra |
++--------+---------------+------+-----+---------+-------+
+| id     | smallint      | NO   |     | NULL    |       |
+| placas | char(10)      | YES  |     | NULL    |       |
+| unidad | varchar(100)  | YES  |     | NULL    |       |
+| modelo | smallint      | YES  |     | NULL    |       |
+| color  | varchar(20)   | YES  |     | NULL    |       |
+| km     | int           | YES  |     | NULL    |       |
+| precio | decimal(10,2) | YES  |     | NULL    |       |
++--------+---------------+------+-----+---------+-------+
+7 rows in set (0.01 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 14:00:34 2022) mysql> select id, color 
+    -> from autos
+    -> limit 5;
++----+--------------+
+| id | color        |
++----+--------------+
+|  1 | PLATA REFLEX |
+|  2 | AMARILLO     |
+|  5 | AZUL GRAFITI |
+|  7 | ROJO SALSA   |
+|  8 | PLATA REFLEX |
++----+--------------+
+5 rows in set (0.00 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 14:01:38 2022) mysql> select id, color 
+    -> from autos
+    -> where color = lcase(color)
+    -> limit 5;
++----+--------------+
+| id | color        |
++----+--------------+
+|  1 | PLATA REFLEX |
+|  2 | AMARILLO     |
+|  5 | AZUL GRAFITI |
+|  7 | ROJO SALSA   |
+|  8 | PLATA REFLEX |
++----+--------------+
+5 rows in set (0.01 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 14:03:20 2022) mysql> select id, color 
+    -> from autos
+    -> where color = ucase(color)
+    -> limit 5;
++----+--------------+
+| id | color        |
++----+--------------+
+|  1 | PLATA REFLEX |
+|  2 | AMARILLO     |
+|  5 | AZUL GRAFITI |
+|  7 | ROJO SALSA   |
+|  8 | PLATA REFLEX |
++----+--------------+
+5 rows in set (0.00 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 14:04:08 2022) mysql> select id, color 
+    -> from autos
+    -> where color = ucase(color)
+    -> limit 20;
++----+--------------+
+| id | color        |
++----+--------------+
+|  1 | PLATA REFLEX |
+|  2 | AMARILLO     |
+|  5 | AZUL GRAFITI |
+|  7 | ROJO SALSA   |
+|  8 | PLATA REFLEX |
+|  9 | AZUL GRAFITI |
+| 11 | NEGRO PROF   |
+| 12 | ROJO SPICE   |
+| 14 | PLATA        |
+| 15 | ROJO SPICE   |
+| 19 | PLATA MERC   |
+| 21 | AZUL         |
+| 22 | PLATA REFLEX |
+| 28 | BLANCO CANDY |
+| 29 | PLATA REFLEX |
+| 30 | GRIS PLATA   |
+| 31 | NEGRO PROF   |
+| 32 | BLANCO CANDY |
+| 33 | BLANCO CANDY |
+| 34 | GRIS PLATA   |
++----+--------------+
+20 rows in set (0.00 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 14:04:25 2022) mysql> select distinct color
+    -> from autos;
++--------------+
+| color        |
++--------------+
+| PLATA REFLEX |
+| AMARILLO     |
+| AZUL GRAFITI |
+| ROJO SALSA   |
+| NEGRO PROF   |
+| ROJO SPICE   |
+| PLATA        |
+| PLATA MERC   |
+| AZUL         |
+| BLANCO CANDY |
+| GRIS PLATA   |
+| BLANCO       |
+| BEIGE TRIGO  |
+| NEGRO ONIX   |
+| CINZA NOBRE  |
+| BLANCO CRIS  |
+| GRIS URANO   |
+| NEGRO        |
+| ARENA        |
+| ROJO TORNA   |
+| BLANCO GALA  |
+| GRIS         |
+| PLATA MET    |
++--------------+
+23 rows in set (0.00 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 14:04:48 2022) mysql> select max(lenght(color)) from autos;
+ERROR 1305 (42000): FUNCTION examen2ibft.lenght does not exist
+(IvanFuentes en:examen2ibft\Fri May 20 14:07:24 2022) mysql> select max(length(color)) from autos;
++--------------------+
+| max(length(color)) |
++--------------------+
+|                 12 |
++--------------------+
+1 row in set (0.00 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 14:07:37 2022) mysql> select distinct color, concat(substr(color,1,1),lcase(color,2,12)) as nuevo
+    -> from autos;
+ERROR 1582 (42000): Incorrect parameter count in the call to native function 'lcase'
+(IvanFuentes en:examen2ibft\Fri May 20 14:08:31 2022) mysql> 
+(IvanFuentes en:examen2ibft\Fri May 20 14:08:31 2022) mysql> select distinct color, concat(substr(color,1,1),lcase(substr(color,2,12))) as nuevo
+    -> from autos;
++--------------+--------------+
+| color        | nuevo        |
++--------------+--------------+
+| PLATA REFLEX | Plata reflex |
+| AMARILLO     | Amarillo     |
+| AZUL GRAFITI | Azul grafiti |
+| ROJO SALSA   | Rojo salsa   |
+| NEGRO PROF   | Negro prof   |
+| ROJO SPICE   | Rojo spice   |
+| PLATA        | Plata        |
+| PLATA MERC   | Plata merc   |
+| AZUL         | Azul         |
+| BLANCO CANDY | Blanco candy |
+| GRIS PLATA   | Gris plata   |
+| BLANCO       | Blanco       |
+| BEIGE TRIGO  | Beige trigo  |
+| NEGRO ONIX   | Negro onix   |
+| CINZA NOBRE  | Cinza nobre  |
+| BLANCO CRIS  | Blanco cris  |
+| GRIS URANO   | Gris urano   |
+| NEGRO        | Negro        |
+| ARENA        | Arena        |
+| ROJO TORNA   | Rojo torna   |
+| BLANCO GALA  | Blanco gala  |
+| GRIS         | Gris         |
+| PLATA MET    | Plata met    |
++--------------+--------------+
+23 rows in set (0.00 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 14:09:07 2022) mysql> 
+(IvanFuentes en:examen2ibft\Fri May 20 14:09:07 2022) mysql> update autos set color = concat(substr(color,1,1),lcase(substr(color,2,12)));
+Query OK, 118 rows affected (0.01 sec)
+Rows matched: 118  Changed: 118  Warnings: 0
+
+(IvanFuentes en:examen2ibft\Fri May 20 14:10:48 2022) mysql> select distinct color, concat(substr(color,1,1),lcase(substr(color,2,12))) as nuevo
+    -> \c
+(IvanFuentes en:examen2ibft\Fri May 20 14:11:28 2022) mysql> select distinct color
+    -> from autos;
++--------------+
+| color        |
++--------------+
+| Plata reflex |
+| Amarillo     |
+| Azul grafiti |
+| Rojo salsa   |
+| Negro prof   |
+| Rojo spice   |
+| Plata        |
+| Plata merc   |
+| Azul         |
+| Blanco candy |
+| Gris plata   |
+| Blanco       |
+| Beige trigo  |
+| Negro onix   |
+| Cinza nobre  |
+| Blanco cris  |
+| Gris urano   |
+| Negro        |
+| Arena        |
+| Rojo torna   |
+| Blanco gala  |
+| Gris         |
+| Plata met    |
++--------------+
+23 rows in set (0.00 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 14:11:30 2022) mysql> desc autos;
++--------+---------------+------+-----+---------+-------+
+| Field  | Type          | Null | Key | Default | Extra |
++--------+---------------+------+-----+---------+-------+
+| id     | smallint      | NO   |     | NULL    |       |
+| placas | char(10)      | YES  |     | NULL    |       |
+| unidad | varchar(100)  | YES  |     | NULL    |       |
+| modelo | smallint      | YES  |     | NULL    |       |
+| color  | varchar(20)   | YES  |     | NULL    |       |
+| km     | int           | YES  |     | NULL    |       |
+| precio | decimal(10,2) | YES  |     | NULL    |       |
++--------+---------------+------+-----+---------+-------+
+7 rows in set (0.00 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 14:11:59 2022) mysql> select * from autos limit 10;
++----+---------+--------------------------------------------------------------+--------+--------------+-------+-----------+
+| id | placas  | unidad                                                       | modelo | color        | km    | precio    |
++----+---------+--------------------------------------------------------------+--------+--------------+-------+-----------+
+|  1 | S/P     | BEETLE GLS STD. A/A, E/E, B/A, Q/C, RINES, ABS, RADIO        |   2010 | Plata reflex | 16421 | 188000.00 |
+|  2 | S/P     | BEETLE GLS STD. A/A, E/E, B/A, Q/C, RINES, ABS, RADIO        |   2010 | Amarillo     | 17618 | 188000.00 |
+|  5 | MFX8697 | BORA STYLE TIPT. CLIMA, E/E, B/A, ABS, RADIO                 |   2006 | Azul grafiti | 55842 | 138000.00 |
+|  7 | 109XAC  | BORA GLI DSG PAQ. WOLFSBURG EDITION PIEL CONCEPT             |   2010 | Rojo salsa   | 12635 | 320000.00 |
+|  8 | 609XBB  | BORA STYLE STD. CLIMA, E/E, B/A, RIN, ABS, RADIO PREM, BT    |   2010 | Plata reflex |  9699 | 195000.00 |
+|  9 | 185XBB  | BORA STYLE STD. CLIMA, E/E, B/A, RIN, ABS, RADIO PREM, BT    |   2010 | Azul grafiti |  8041 | 195000.00 |
+| 11 | S/P     | JETTA TRENDLINE TIPT. A/A, E/E, B/A, RINES, ABS, RADIO       |   2009 | Negro prof   | 18200 | 185000.00 |
+| 12 | 287WDW  | JETTA TRENDLINE TIPT. A/A, E/E, B/A, Q/C, RINES, ABS, RADIO  |   2008 | Rojo spice   | 29388 | 165000.00 |
+| 14 | 803TUR  | CHEVY 3 PTAS. STD. A/A, RADIO DE CD, RINES                   |   2006 | Plata        | 52756 |  70000.00 |
+| 15 | S/P     | BORA STYLE ACT. TIPT. CLIMA, E/E, B/A, Q/C, RIN, ABS, RADIO  |   2008 | Rojo spice   | 33937 | 195000.00 |
++----+---------+--------------------------------------------------------------+--------+--------------+-------+-----------+
+10 rows in set (0.00 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 14:12:33 2022) mysql> select id, unidad, color, modelo
+    -> from autos
+    -> where unidad like '%piel%' and modelo = 2010 and 
+    -> (color like 'Rojo%' and color like 'Gris%');
+Empty set (0.00 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 14:15:06 2022) mysql> select id, unidad, color, modelo
+    -> from autos
+    -> where unidad like '%piel%' and modelo = 2010 and 
+    -> (color like 'Rojo%' or color like 'Gris%');
++-----+---------------------------------------------------------------+------------+--------+
+| id  | unidad                                                        | color      | modelo |
++-----+---------------------------------------------------------------+------------+--------+
+|   7 | BORA GLI DSG PAQ. WOLFSBURG EDITION PIEL CONCEPT              | Rojo salsa |   2010 |
+|  34 | JETTA TRENDLINE STD. A/A, E/E, B/A, RIN, ABS, RADIO, PIEL, BT | Gris plata |   2010 |
+|  35 | JETTA TRENDLINE STD. A/A, E/E, B/A, RIN, ABS, RADIO, PIEL, BT | Rojo salsa |   2010 |
+|  38 | JETTA TRENDLINE STD. A/A E/E B/A Q/C RIN ABS RADIO PIEL BT    | Gris plata |   2010 |
+|  69 | JETTA TRENDLINE STD. A/A E/E B/A RIN ABS RADIO PIEL BT        | Rojo salsa |   2010 |
+|  71 | JETTA TRENDLINE STD. A/A E/E B/A Q/C RIN ABS RADIO PIEL BT    | Rojo spice |   2010 |
+|  72 | JETTA TRENDLINE STD. A/A E/E B/A Q/C RIN ABS RADIO PIEL BT    | Rojo salsa |   2010 |
+|  75 | JETTA TRENDLINE TIPT. A/A E/E B/A RIN ABS RADIO PIEL BT       | Rojo salsa |   2010 |
+|  77 | JETTA TRENDLINE STD. A/A E/E B/A RIN ABS RADIO PIEL BT        | Gris plata |   2010 |
+|  82 | JETTA TRENDLINE STD. A/A E/E B/A Q/C RIN ABS RADIO PIEL BT    | Rojo salsa |   2010 |
+|  84 | JETTA TRENDLINE STD. A/A E/E B/A RIN ABS RADIO PIEL BT        | Gris plata |   2010 |
+|  87 | JETTA TRENDLINE STD. A/A E/E B/A RIN ABS RADIO PIEL BT        | Rojo salsa |   2010 |
+| 110 | JETTA TRENDLINE STD. A/A E/E B/A RIN ABS RADIO PIEL BT        | Rojo salsa |   2010 |
+| 111 | JETTA TRENDLINE STD. A/A E/E B/A RIN ABS RADIO PIEL BT        | Rojo salsa |   2010 |
++-----+---------------------------------------------------------------+------------+--------+
+14 rows in set (0.00 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 14:15:33 2022) mysql> delete 
+    -> from autos
+    -> where unidad like '%piel%' and modelo = 2010 and 
+    -> (color like 'Rojo%' or color like 'Gris%');
+Query OK, 14 rows affected (0.01 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 14:17:10 2022) mysql> select id, unidad, color, modelo
+    -> from autos
+    -> where unidad like '%piel%' and modelo = 2010 and 
+    -> (color like 'Rojo%' or color like 'Gris%');
+Empty set (0.01 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 14:17:24 2022) mysql> select count(*) from libros;
++----------+
+| count(*) |
++----------+
+|      500 |
++----------+
+1 row in set (0.01 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 14:18:25 2022) mysql> desc libros;
++---------+--------------+------+-----+---------+-------+
+| Field   | Type         | Null | Key | Default | Extra |
++---------+--------------+------+-----+---------+-------+
+| id      | int          | NO   |     | NULL    |       |
+| titulo  | varchar(100) | NO   |     | NULL    |       |
+| autor   | varchar(100) | YES  |     | NULL    |       |
+| puntaje | int          | NO   |     | NULL    |       |
++---------+--------------+------+-----+---------+-------+
+4 rows in set (0.01 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 14:19:25 2022) mysql> select id, titulo, autor, puntaje
+    -> from libros
+    -> where autor = 'Isabel Allende' and 
+    -> (length(titulo)>5 or length(titulo)<20)
+    -> order by 2 desc;
++-----+-----------------------------+----------------+---------+
+| id  | titulo                      | autor          | puntaje |
++-----+-----------------------------+----------------+---------+
+| 324 | Retrato en sepia            | Isabel Allende |      36 |
+| 336 | Paula                       | Isabel Allende |      33 |
+| 260 | La suma de los días         | Isabel Allende |      51 |
+| 337 | La ciudad de las bestias    | Isabel Allende |      32 |
+|  81 | La casa de los espíritus    | Isabel Allende |     121 |
+| 152 | Inés del alma mía           | Isabel Allende |      80 |
+| 351 | El Reino del Dragón de Oro  | Isabel Allende |      29 |
+| 234 | El plan infinito            | Isabel Allende |      58 |
+| 375 | De amor y de sombra         | Isabel Allende |      23 |
++-----+-----------------------------+----------------+---------+
+9 rows in set (0.00 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 14:21:04 2022) mysql> select id, titulo, autor, puntaje
+    -> from libros
+    -> where autor = 'Isabel Allende' and 
+    -> (length(titulo)>5 and length(titulo)<20)
+    -> order by 2 desc;
++-----+---------------------+----------------+---------+
+| id  | titulo              | autor          | puntaje |
++-----+---------------------+----------------+---------+
+| 324 | Retrato en sepia    | Isabel Allende |      36 |
+| 152 | Inés del alma mía   | Isabel Allende |      80 |
+| 234 | El plan infinito    | Isabel Allende |      58 |
+| 375 | De amor y de sombra | Isabel Allende |      23 |
++-----+---------------------+----------------+---------+
+4 rows in set (0.00 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 14:21:33 2022) mysql> select * 
+    -> from libros
+    -> where titulo like '%dia%' or titulo like '%noche%';
++-----+---------------------------------------------+-------------------------+---------+
+| id  | titulo                                      | autor                   | puntaje |
++-----+---------------------------------------------+-------------------------+---------+
+|  21 | El guardián entre el centeno                | J. D. Salinger          |     228 |
+|  57 | Viaje al fin de la noche                    | Louis Ferdinand Céline  |     151 |
+|  70 | La divina comedia                           | Dante Alighieri         |     132 |
+|  76 | Diario                                      | Ana Frank               |     125 |
+|  86 | Pasaje a la India                           | E. M. Forster           |     117 |
+| 115 | La espuma de los días                       | Boris Vian              |      91 |
+| 119 | Abadía pesadilla                            | Thomas Love Peacock     |      90 |
+| 148 | Las mil y una noches                        | Anónimo                 |      81 |
+| 151 | Hijos de la medianoche                      | Salman Rushdie          |      80 |
+| 205 | Diario de un don nadie                      | George Grossmith        |      66 |
+| 226 | Buenos días tristeza                        | Françoise Sagan         |      60 |
+| 232 | Noche                                       | Elie Wiesel             |      59 |
+| 249 | La tierra baldía                            | T.S. Elilot             |      56 |
+| 260 | La suma de los días                         | Isabel Allende          |      51 |
+| 319 | Diarios                                     | Franz Kafka             |      37 |
+| 359 | Diario 1887-1910                            | Jules Renard            |      27 |
+| 388 | Una tragedia americana                      | Theodore Dreiser        |      21 |
+| 391 | El día de la langosta                       | Nathanael West          |      20 |
+| 401 | Si una noche de invierno un viajero         | Italo Calvino           |      19 |
+| 402 | El curioso incidente del perro a medianoche | Matt Hadom              |      18 |
+| 440 | La vuelta al mundo en 80 días               | Julio Verne             |      12 |
+| 497 | La segunda Guerra Mundial                   | Winston Churchill       |       1 |
++-----+---------------------------------------------+-------------------------+---------+
+22 rows in set (0.00 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 14:23:09 2022) mysql> select * 
+    -> from libros
+    -> where titulo like '% dia%' or titulo like '% noche%';
++-----+-------------------------------------+-------------------------+---------+
+| id  | titulo                              | autor                   | puntaje |
++-----+-------------------------------------+-------------------------+---------+
+|  57 | Viaje al fin de la noche            | Louis Ferdinand Céline  |     151 |
+| 115 | La espuma de los días               | Boris Vian              |      91 |
+| 148 | Las mil y una noches                | Anónimo                 |      81 |
+| 226 | Buenos días tristeza                | Françoise Sagan         |      60 |
+| 260 | La suma de los días                 | Isabel Allende          |      51 |
+| 391 | El día de la langosta               | Nathanael West          |      20 |
+| 401 | Si una noche de invierno un viajero | Italo Calvino           |      19 |
+| 440 | La vuelta al mundo en 80 días       | Julio Verne             |      12 |
++-----+-------------------------------------+-------------------------+---------+
+8 rows in set (0.00 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 14:23:28 2022) mysql> 	select * 
+    -> from libros
+    -> where titulo like '% dia%' or titulo like '%noche%';
++-----+---------------------------------------------+-------------------------+---------+
+| id  | titulo                                      | autor                   | puntaje |
++-----+---------------------------------------------+-------------------------+---------+
+|  57 | Viaje al fin de la noche                    | Louis Ferdinand Céline  |     151 |
+| 115 | La espuma de los días                       | Boris Vian              |      91 |
+| 148 | Las mil y una noches                        | Anónimo                 |      81 |
+| 151 | Hijos de la medianoche                      | Salman Rushdie          |      80 |
+| 226 | Buenos días tristeza                        | Françoise Sagan         |      60 |
+| 232 | Noche                                       | Elie Wiesel             |      59 |
+| 260 | La suma de los días                         | Isabel Allende          |      51 |
+| 391 | El día de la langosta                       | Nathanael West          |      20 |
+| 401 | Si una noche de invierno un viajero         | Italo Calvino           |      19 |
+| 402 | El curioso incidente del perro a medianoche | Matt Hadom              |      18 |
+| 440 | La vuelta al mundo en 80 días               | Julio Verne             |      12 |
++-----+---------------------------------------------+-------------------------+---------+
+11 rows in set (0.00 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 14:24:19 2022) mysql> select * 
+    -> from libros
+    -> where titulo like '% dia%' or titulo like '%noche%'
+    -> order by 2;
++-----+---------------------------------------------+-------------------------+---------+
+| id  | titulo                                      | autor                   | puntaje |
++-----+---------------------------------------------+-------------------------+---------+
+| 226 | Buenos días tristeza                        | Françoise Sagan         |      60 |
+| 402 | El curioso incidente del perro a medianoche | Matt Hadom              |      18 |
+| 391 | El día de la langosta                       | Nathanael West          |      20 |
+| 151 | Hijos de la medianoche                      | Salman Rushdie          |      80 |
+| 115 | La espuma de los días                       | Boris Vian              |      91 |
+| 260 | La suma de los días                         | Isabel Allende          |      51 |
+| 440 | La vuelta al mundo en 80 días               | Julio Verne             |      12 |
+| 148 | Las mil y una noches                        | Anónimo                 |      81 |
+| 232 | Noche                                       | Elie Wiesel             |      59 |
+| 401 | Si una noche de invierno un viajero         | Italo Calvino           |      19 |
+|  57 | Viaje al fin de la noche                    | Louis Ferdinand Céline  |     151 |
++-----+---------------------------------------------+-------------------------+---------+
+11 rows in set (0.00 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 14:24:45 2022) mysql> show tables;
++-----------------------+
+| Tables_in_examen2ibft |
++-----------------------+
+| autos                 |
+| estados               |
+| generos               |
+| libros                |
+| municipios            |
+| peli_genero           |
+| peliculas             |
++-----------------------+
+7 rows in set (0.00 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 14:26:45 2022) mysql> select * 
+    -> from estado limit 10;
+ERROR 1146 (42S02): Table 'examen2ibft.estado' doesn't exist
+(IvanFuentes en:examen2ibft\Fri May 20 14:27:04 2022) mysql> select * 
+    -> from estados limit 10;
++---------+----------------------+
+| cve_edo | estado               |
++---------+----------------------+
+| 01      | Aguascalientes       |
+| 02      | Baja California      |
+| 03      | Baja California Sur  |
+| 04      | Campeche             |
+| 05      | Coahuila de Zaragoza |
+| 06      | Colima               |
+| 07      | Chiapas              |
+| 08      | Chihuahua            |
+| 09      | Ciudad de México     |
+| 10      | Durango              |
++---------+----------------------+
+10 rows in set (0.01 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 14:27:19 2022) mysql> select * from municipio limit 10;
+ERROR 1146 (42S02): Table 'examen2ibft.municipio' doesn't exist
+(IvanFuentes en:examen2ibft\Fri May 20 14:27:56 2022) mysql> select * from municipios limit 10;
++----+-----------+---------+----------------------+-----------+----------+---------+-----------+
+| id | clave_edo | cve_mun | nom_mun              | pob_total | pob_masc | pob_fem | pob_18mas |
++----+-----------+---------+----------------------+-----------+----------+---------+-----------+
+|  1 | 01        | 001     | Aguascalientes       |    797010 |   386429 |  410581 |    507711 |
+|  2 | 01        | 002     | Asientos             |     45492 |    22512 |   22980 |     26121 |
+|  3 | 01        | 003     | Calvillo             |     54136 |    26250 |   27886 |     32592 |
+|  4 | 01        | 004     | Cosío                |     15042 |     7326 |    7716 |      8703 |
+|  5 | 01        | 005     | Jesús María          |     99590 |    49090 |   50500 |     57106 |
+|  6 | 01        | 006     | Pabellón de Arteaga  |     41862 |    20170 |   21692 |     24561 |
+|  7 | 01        | 007     | Rincón de Romos      |     49156 |    24067 |   25089 |     28524 |
+|  8 | 01        | 008     | San José de Gracia   |      8443 |     4043 |    4400 |      4829 |
+|  9 | 01        | 009     | Tepezalá             |     19668 |     9600 |   10068 |     11291 |
+| 10 | 01        | 010     | El Llano             |     18828 |     9573 |    9255 |     10967 |
++----+-----------+---------+----------------------+-----------+----------+---------+-----------+
+10 rows in set (0.01 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 14:28:07 2022) mysql> select clave_edo, sum(pob_fem)
+    -> from municipios 
+    -> group by 1;
++-----------+--------------+
+| clave_edo | sum(pob_fem) |
++-----------+--------------+
+| 01        |       608358 |
+| 02        |      1563460 |
+| 03        |       311593 |
+| 04        |       414720 |
+| 05        |      1384194 |
+| 06        |       327765 |
+| 07        |      2443773 |
+| 08        |      1713920 |
+| 09        |      4617297 |
+| 10        |       829044 |
+| 11        |      2846947 |
+| 12        |      1743207 |
+| 13        |      1379796 |
+| 14        |      3750041 |
+| 15        |      7778876 |
+| 16        |      2248928 |
+| 17        |       918639 |
+| 18        |       543972 |
+| 19        |      2333273 |
+| 20        |      1982954 |
+| 21        |      3009974 |
+| 22        |       940749 |
+| 23        |       652358 |
+| 24        |      1325152 |
+| 25        |      1391560 |
+| 26        |      1322868 |
+| 27        |      1137845 |
+| 28        |      1652353 |
+| 29        |       604161 |
+| 30        |      3947515 |
+| 31        |       992244 |
+| 32        |       763771 |
++-----------+--------------+
+32 rows in set (0.01 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 14:29:14 2022) mysql> select min(fem)
+    -> from (select clave_edo, sum(pob_fem) as fem from municipios group by 1) as r
+    -> ;
++----------+
+| min(fem) |
++----------+
+|   311593 |
++----------+
+1 row in set (0.00 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 14:30:36 2022) mysql> select clave_edo, sum(pob_fem)
+    -> from municipios 
+    -> group by 1
+    -> having sum(pob_fem)  = select min(fem)
+    -> from (select clave_edo, sum(pob_fem) as fem from municipios group by 1) as r;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'select min(fem)
+from (select clave_edo, sum(pob_fem) as fem from municipios grou' at line 4
+(IvanFuentes en:examen2ibft\Fri May 20 14:32:24 2022) mysql> select clave_edo, sum(pob_fem)
+    -> from municipios 
+    -> group by 1
+    -> having sum(pob_fem)  = (select min(fem)
+    -> from (select clave_edo, sum(pob_fem) as fem from municipios group by 1) as r);
++-----------+--------------+
+| clave_edo | sum(pob_fem) |
++-----------+--------------+
+| 03        |       311593 |
++-----------+--------------+
+1 row in set (0.01 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 14:32:47 2022) mysql> desc estados;
++---------+-------------+------+-----+---------+-------+
+| Field   | Type        | Null | Key | Default | Extra |
++---------+-------------+------+-----+---------+-------+
+| cve_edo | char(2)     | NO   |     | NULL    |       |
+| estado  | varchar(50) | NO   |     | NULL    |       |
++---------+-------------+------+-----+---------+-------+
+2 rows in set (0.00 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 14:33:15 2022) mysql> select clave_edo as cve_edo, sum(pob_fem)
+    -> from municipios 
+    -> group by 1
+    -> having sum(pob_fem)  = (select min(fem)
+    -> from (select clave_edo, sum(pob_fem) as fem from municipios group by 1) as r);
++---------+--------------+
+| cve_edo | sum(pob_fem) |
++---------+--------------+
+| 03      |       311593 |
++---------+--------------+
+1 row in set (0.01 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 14:33:44 2022) mysql> select *
+    -> from estados
+    -> join (select clave_edo as cve_edo, sum(pob_fem) as pobla
+    -> from municipios 
+    -> group by 1
+    -> having sum(pob_fem)  = (select min(fem)
+    -> from (select clave_edo, sum(pob_fem) as fem from municipios group by 1) as r)
+    -> ) as mm using(cve_edo);
++---------+---------------------+--------+
+| cve_edo | estado              | pobla  |
++---------+---------------------+--------+
+| 03      | Baja California Sur | 311593 |
++---------+---------------------+--------+
+1 row in set (0.01 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 14:34:49 2022) mysql> select e.cve_edo, e.estado as Estado, mm.pobla as 'Población femenina'
+    -> from estados as e
+    -> join (select clave_edo as cve_edo, sum(pob_fem) as pobla
+    -> from municipios 
+    -> group by 1
+    -> having sum(pob_fem)  = (select min(fem)
+    -> from (select clave_edo, sum(pob_fem) as fem from municipios group by 1) as r)
+    -> ) as mm using(cve_edo);
++---------+---------------------+---------------------+
+| cve_edo | Estado              | Población femenina  |
++---------+---------------------+---------------------+
+| 03      | Baja California Sur |              311593 |
++---------+---------------------+---------------------+
+1 row in set (0.01 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 14:36:16 2022) mysql> select e.cve_edo, 
+    -> e.estado as Estado, 
+    -> format(mm.pobla,1)as 'Población femenina'
+    -> from estados as e
+    -> join (select clave_edo as cve_edo, sum(pob_fem) as pobla
+    -> from municipios 
+    -> group by 1
+    -> having sum(pob_fem)  = (select min(fem)
+    -> from (select clave_edo, sum(pob_fem) as fem from municipios group by 1) as r)
+    -> ) as mm using(cve_edo);
++---------+---------------------+---------------------+
+| cve_edo | Estado              | Población femenina  |
++---------+---------------------+---------------------+
+| 03      | Baja California Sur | 311,593.0           |
++---------+---------------------+---------------------+
+1 row in set (0.01 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 14:36:40 2022) mysql> select e.cve_edo, 
+    -> e.estado as Estado, 
+    -> format(mm.pobla,0)as 'Población femenina'
+    -> from estados as e
+    -> join (select clave_edo as cve_edo, sum(pob_fem) as pobla
+    -> from municipios 
+    -> group by 1
+    -> having sum(pob_fem)  = (select min(fem)
+    -> from (select clave_edo, sum(pob_fem) as fem from municipios group by 1) as r)
+    -> ) as mm using(cve_edo);
++---------+---------------------+---------------------+
+| cve_edo | Estado              | Población femenina  |
++---------+---------------------+---------------------+
+| 03      | Baja California Sur | 311,593             |
++---------+---------------------+---------------------+
+1 row in set (0.01 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 14:37:05 2022) mysql> select e.cve_edo, 
+    -> e.estado as Estado, 
+    -> lpad(format(mm.pobla,0),length('Población femenina'), ' ')as 'Población femenina'
+    -> from estados as e
+    -> join (select clave_edo as cve_edo, sum(pob_fem) as pobla
+    -> from municipios 
+    -> group by 1
+    -> having sum(pob_fem)  = (select min(fem)
+    -> from (select clave_edo, sum(pob_fem) as fem from municipios group by 1) as r)
+    -> ) as mm using(cve_edo);
++---------+---------------------+---------------------+
+| cve_edo | Estado              | Población femenina  |
++---------+---------------------+---------------------+
+| 03      | Baja California Sur |             311,593 |
++---------+---------------------+---------------------+
+1 row in set (0.01 sec)
+
+(IvanFuentes en:examen2ibft\Fri May 20 14:38:08 2022) mysql> use pixup;
+Database changed
+(IvanFuentes en:pixup\Fri May 20 14:38:47 2022) mysql> select id_disco, count(distinct id_artista)
+    -> from disco
+    -> join disco_cancion using(id_disco)
+    -> group by 1;
++----------+----------------------------+
+| id_disco | count(distinct id_artista) |
++----------+----------------------------+
+|        1 |                          1 |
+|        2 |                          1 |
+|        3 |                          1 |
+|        4 |                          1 |
+|        5 |                          1 |
+|        6 |                          1 |
+|        7 |                          1 |
+|        8 |                          1 |
+|        9 |                          1 |
+|       11 |                          1 |
+|       12 |                          1 |
+|       13 |                          1 |
+|       14 |                          1 |
+|       15 |                          1 |
+|       16 |                          1 |
+|       17 |                          1 |
+|       18 |                          1 |
+|       19 |                          1 |
+|       20 |                          1 |
+|       21 |                          1 |
+|       25 |                          1 |
+|       26 |                          1 |
+|       27 |                          1 |
+|       28 |                          1 |
+|       29 |                          1 |
+|       30 |                          1 |
+|       31 |                          1 |
+|       32 |                          1 |
+|       33 |                          1 |
+|       34 |                          1 |
+|       35 |                          1 |
+|       36 |                          1 |
+|       37 |                          1 |
+|       38 |                          1 |
+|       39 |                          1 |
+|       41 |                          1 |
+|       64 |                          1 |
+|       65 |                          1 |
+|       66 |                          1 |
+|       67 |                          1 |
+|       68 |                          1 |
+|       69 |                          1 |
+|       71 |                          1 |
+|       72 |                          1 |
+|       73 |                          1 |
+|       74 |                          1 |
+|       75 |                          1 |
+|       76 |                          1 |
+|       77 |                          1 |
+|       78 |                          1 |
+|       83 |                          2 |
+|       84 |                          1 |
+|      100 |                          1 |
+|      101 |                          1 |
+|      103 |                          1 |
+|      106 |                          1 |
+|      107 |                          1 |
+|      113 |                          1 |
+|      130 |                          8 |
+|      131 |                          1 |
+|      140 |                          1 |
+|      142 |                          1 |
+|      149 |                          1 |
+|      151 |                          1 |
+|      159 |                          1 |
+|      161 |                          1 |
+|      162 |                          1 |
+|      163 |                          1 |
+|      164 |                          1 |
+|      165 |                          1 |
+|      176 |                          1 |
+|      182 |                          1 |
+|      183 |                          1 |
+|      184 |                          1 |
+|      185 |                          1 |
+|      186 |                          1 |
+|      187 |                          1 |
+|      188 |                          1 |
+|      189 |                          1 |
+|      190 |                          1 |
+|      191 |                          1 |
+|      192 |                          1 |
+|      193 |                          1 |
+|      194 |                          1 |
+|      195 |                          1 |
+|      197 |                          2 |
+|      198 |                          1 |
+|      199 |                          1 |
+|      200 |                          1 |
+|      201 |                          1 |
+|      203 |                          1 |
+|      205 |                          1 |
+|      206 |                          1 |
+|      207 |                          1 |
+|      208 |                          1 |
+|      210 |                          1 |
+|      211 |                          1 |
+|      212 |                          1 |
+|      213 |                          1 |
+|      214 |                          1 |
+|      215 |                          1 |
+|      220 |                          1 |
+|      221 |                          1 |
+|      224 |                          1 |
+|      253 |                          1 |
+|      254 |                          1 |
+|      256 |                          1 |
+|      257 |                          2 |
+|      258 |                          1 |
+|      259 |                          1 |
+|      260 |                          1 |
+|      261 |                          1 |
+|      262 |                          1 |
+|      263 |                          1 |
+|      264 |                          1 |
+|      266 |                          1 |
+|      267 |                          1 |
+|      268 |                          1 |
+|      269 |                          1 |
+|      270 |                          1 |
+|      271 |                          1 |
+|      272 |                          1 |
+|      278 |                          1 |
+|      280 |                          1 |
+|      287 |                          1 |
+|      288 |                          1 |
+|      289 |                          1 |
+|      290 |                          1 |
+|      291 |                          1 |
+|      296 |                          1 |
+|      302 |                          1 |
+|      303 |                          1 |
+|      304 |                          1 |
+|      305 |                          1 |
+|      306 |                          1 |
+|      307 |                          1 |
+|      308 |                          1 |
+|      309 |                          1 |
+|      310 |                          1 |
+|      311 |                          1 |
+|      312 |                          1 |
+|      313 |                          1 |
+|      314 |                          1 |
+|      315 |                          1 |
+|      316 |                          1 |
+|      317 |                          1 |
+|      318 |                          1 |
+|      319 |                          1 |
+|      320 |                          1 |
+|      321 |                          1 |
+|      324 |                          1 |
+|      327 |                          1 |
+|      328 |                          1 |
+|      330 |                          1 |
+|      331 |                          1 |
+|      333 |                          1 |
+|      334 |                          1 |
+|      335 |                          1 |
+|      336 |                          1 |
+|      337 |                          1 |
+|      338 |                          1 |
+|      339 |                          1 |
+|      341 |                          1 |
++----------+----------------------------+
+163 rows in set (0.01 sec)
+
+(IvanFuentes en:pixup\Fri May 20 14:40:22 2022) mysql> select max(artes)
+    -> from (select id_disco, count(distinct id_artista) as artes
+    -> from disco
+    -> join disco_cancion using(id_disco)
+    -> group by 1);
+ERROR 1248 (42000): Every derived table must have its own alias
+(IvanFuentes en:pixup\Fri May 20 14:41:13 2022) mysql> select max(artes)
+    -> from (select id_disco, count(distinct id_artista) as artes
+    -> from disco
+    -> join disco_cancion using(id_disco)
+    -> group by 1) as gene;
++------------+
+| max(artes) |
++------------+
+|          8 |
++------------+
+1 row in set (0.00 sec)
+
+(IvanFuentes en:pixup\Fri May 20 14:41:35 2022) mysql> select id_disco, count(distinct id_artista)
+    -> from disco
+    -> join disco_cancion using(id_disco)
+    -> group by 1
+    -> having count(distinct id_artista)=(select max(artes)
+    -> from (select id_disco, count(distinct id_artista) as artes
+    -> from disco
+    -> join disco_cancion using(id_disco)
+    -> group by 1) as gene);
++----------+----------------------------+
+| id_disco | count(distinct id_artista) |
++----------+----------------------------+
+|      130 |                          8 |
++----------+----------------------------+
+1 row in set (0.00 sec)
+
+(IvanFuentes en:pixup\Fri May 20 14:43:39 2022) mysql> select 
+    -> id_disco, 
+    -> titulo as Disco, 
+    -> count(distinct id_artista) as 'Num. máximo de artistas'
+    -> from disco
+    -> join disco_cancion using(id_disco)
+    -> group by 1
+    -> having count(distinct id_artista)=(select max(artes)
+    -> from (select id_disco, count(distinct id_artista) as artes
+    -> from disco
+    -> join disco_cancion using(id_disco)
+    -> group by 1) as gene);
++----------+-----------------------+--------------------------+
+| id_disco | Disco                 | Num. máximo de artistas  |
++----------+-----------------------+--------------------------+
+|      130 | Tributo a José José   |                        8 |
++----------+-----------------------+--------------------------+
+1 row in set (0.00 sec)
+
+(IvanFuentes en:pixup\Fri May 20 14:45:02 2022) mysql> select 'Géneros musicales' as Tabla,
+    -> count(distinct id_genero) as 'Total en catálago',
+    -> count(distinct(case when id_cancion is null then id_genero end)) as 'Sin asignación'
+    -> from genero
+    -> left join disco_cancion using(id_genero);
++--------------------+--------------------+-----------------+
+| Tabla              | Total en catálago  | Sin asignación  |
++--------------------+--------------------+-----------------+
+| Géneros musicales  |                 30 |               7 |
++--------------------+--------------------+-----------------+
+1 row in set (0.01 sec)
+
+(IvanFuentes en:pixup\Fri May 20 14:48:18 2022) mysql> select 'Géneros musicales' as Tabla,
+    -> concat('Tiene ',
+    -> count(distinct id_genero),
+    -> ' registros de los cuales ',
+    -> count(distinct(case when id_cancion is null then id_genero end)),
+    -> ' no han sido ultilizados')
+    -> from genero
+    -> left join disco_cancion using(id_genero);
++--------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Tabla              | concat('Tiene ',
+count(distinct id_genero),
+' registros de los cuales ',
+count(distinct(case when id_cancion is null then id_genero end)),
+' no han sido ultilizados') |
++--------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Géneros musicales  | Tiene 30 registros de los cuales 7 no han sido ultilizados                                                                                                             |
++--------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set (0.00 sec)
+
+(IvanFuentes en:pixup\Fri May 20 14:50:22 2022) mysql> select 'Géneros musicales' as Tabla,
+    -> concat('Tiene ',
+    -> count(distinct id_genero),
+    -> ' registros de los cuales ',
+    -> count(distinct(case when id_cancion is null then id_genero end)),
+    -> ' no han sido ultilizados') as Detalles
+    -> from genero
+    -> left join disco_cancion using(id_genero);
++--------------------+------------------------------------------------------------+
+| Tabla              | Detalles                                                   |
++--------------------+------------------------------------------------------------+
+| Géneros musicales  | Tiene 30 registros de los cuales 7 no han sido ultilizados |
++--------------------+------------------------------------------------------------+
+1 row in set (0.00 sec)
+
+(IvanFuentes en:pixup\Fri May 20 14:50:41 2022) mysql> select 'Idiomas' as Tabla,
+    -> count(distinct i.id_idioma),
+    -> count(distinct(case when id_cancion is null then id_genero end))
+    -> from idioma as i
+    -> left join disco_cancion as dc using(id_idioma);
++---------+-----------------------------+------------------------------------------------------------------+
+| Tabla   | count(distinct i.id_idioma) | count(distinct(case when id_cancion is null then id_genero end)) |
++---------+-----------------------------+------------------------------------------------------------------+
+| Idiomas |                          30 |                                                                0 |
++---------+-----------------------------+------------------------------------------------------------------+
+1 row in set (0.01 sec)
+
+(IvanFuentes en:pixup\Fri May 20 14:53:05 2022) mysql> select 'Idiomas' as Tabla,
+    -> count(distinct i.id_idioma),
+    -> count(distinct(case when id_cancion is null then id_idioma end))
+    -> from idioma as i
+    -> left join disco_cancion as dc using(id_idioma);
++---------+-----------------------------+------------------------------------------------------------------+
+| Tabla   | count(distinct i.id_idioma) | count(distinct(case when id_cancion is null then id_idioma end)) |
++---------+-----------------------------+------------------------------------------------------------------+
+| Idiomas |                          30 |                                                               22 |
++---------+-----------------------------+------------------------------------------------------------------+
+1 row in set (0.00 sec)
+
+(IvanFuentes en:pixup\Fri May 20 14:53:29 2022) mysql> select 'Idiomas' as Tabla,
+    -> concat('Tiene ',
+    -> count(distinct i.id_idioma),
+    -> ' registros de los cuales ',
+    -> count(distinct(case when id_cancion is null then id_idioma end)),
+    -> 'no han sido asignados') as Detalles
+    -> from idioma as i
+    -> left join disco_cancion as dc using(id_idioma);
++---------+----------------------------------------------------------+
+| Tabla   | Detalles                                                 |
++---------+----------------------------------------------------------+
+| Idiomas | Tiene 30 registros de los cuales 22no han sido asignados |
++---------+----------------------------------------------------------+
+1 row in set (0.00 sec)
+
+(IvanFuentes en:pixup\Fri May 20 14:55:06 2022) mysql> select 'Disco' as tabla,
+    -> count(distinct id_disco),
+    -> count(distinct when id_cancion is null then id_idioma end)
+    -> from disco as d
+    -> left join disco_cancion as dc using(id_disco);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'when id_cancion is null then id_idioma end)
+from disco as d
+left join disco_canc' at line 3
+(IvanFuentes en:pixup\Fri May 20 14:57:10 2022) mysql> select 'Disco' as tabla,
+    -> count(distinct id_disco),
+    -> count(distinct (when id_cancion is null then id_disco end))
+    -> from disco as d
+    -> left join disco_cancion as dc using(id_disco);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'when id_cancion is null then id_disco end))
+from disco as d
+left join disco_canc' at line 3
+(IvanFuentes en:pixup\Fri May 20 14:57:49 2022) mysql> select 'Disco' as tabla,
+    -> count(distinct id_disco),
+    -> count(distinct (case when id_cancion is null then id_disco end))
+    -> from disco as d
+    -> left join disco_cancion as dc using(id_disco);
++-------+--------------------------+------------------------------------------------------------------+
+| tabla | count(distinct id_disco) | count(distinct (case when id_cancion is null then id_disco end)) |
++-------+--------------------------+------------------------------------------------------------------+
+| Disco |                      341 |                                                              178 |
++-------+--------------------------+------------------------------------------------------------------+
+1 row in set (0.01 sec)
+
+(IvanFuentes en:pixup\Fri May 20 14:58:17 2022) mysql> select 'Disco' as tabla,
+    -> concat('Tiene '
+    -> count(distinct id_disco),
+    -> ' registros de los cuales '
+    -> count(distinct (case when id_cancion is null then id_disco end)),
+    -> ' no tienen canciones'
+    -> ) as detalles
+    -> from disco as d
+    -> left join disco_cancion as dc using(id_disco);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'count(distinct id_disco),
+' registros de los cuales '
+count(distinct (case when ' at line 3
+(IvanFuentes en:pixup\Fri May 20 14:59:40 2022) mysql> select 'Disco' as tabla,
+    -> concat('Tiene ',
+    -> count(distinct id_disco),
+    -> ' registros de los cuales ',
+    -> count(distinct (case when id_cancion is null then id_disco end)),
+    -> ' no tienen canciones'
+    -> ) as detalles
+    -> from disco as d
+    -> left join disco_cancion as dc using(id_disco);
++-------+-----------------------------------------------------------+
+| tabla | detalles                                                  |
++-------+-----------------------------------------------------------+
+| Disco | Tiene 341 registros de los cuales 178 no tienen canciones |
++-------+-----------------------------------------------------------+
+1 row in set (0.00 sec)
+
+(IvanFuentes en:pixup\Fri May 20 15:00:05 2022) mysql> desc cancion;
++------------+--------------+------+-----+---------+----------------+
+| Field      | Type         | Null | Key | Default | Extra          |
++------------+--------------+------+-----+---------+----------------+
+| id_cancion | int unsigned | NO   | PRI | NULL    | auto_increment |
+| nombre     | varchar(100) | NO   | UNI | NULL    |                |
++------------+--------------+------+-----+---------+----------------+
+2 rows in set (0.01 sec)
+
+(IvanFuentes en:pixup\Fri May 20 15:01:24 2022) mysql> select 'Canciones' as Tabla,
+    -> count(distinct id_cancion),
+    -> count(distinct case when id_disco is null then id_cancion end)
+    -> from cancion as c
+    -> left join disco_cancion as dc using(id_cancion);
++-----------+----------------------------+----------------------------------------------------------------+
+| Tabla     | count(distinct id_cancion) | count(distinct case when id_disco is null then id_cancion end) |
++-----------+----------------------------+----------------------------------------------------------------+
+| Canciones |                        428 |                                                            202 |
++-----------+----------------------------+----------------------------------------------------------------+
+1 row in set (0.01 sec)
+
+(IvanFuentes en:pixup\Fri May 20 15:02:41 2022) mysql> select 'Canciones' as Tabla,
+    -> concat(
+    -> 'Tiene ',
+    -> count(distinct id_cancion),
+    -> ' registros de los cuales ',
+    -> count(distinct case when id_disco is null then id_cancion end),
+    -> ' no tienen disco'
+    -> ) as Detalles
+    -> from cancion as c
+    -> left join disco_cancion as dc using(id_cancion);
++-----------+-------------------------------------------------------+
+| Tabla     | Detalles                                              |
++-----------+-------------------------------------------------------+
+| Canciones | Tiene 428 registros de los cuales 202 no tienen disco |
++-----------+-------------------------------------------------------+
+1 row in set (0.00 sec)
+
+(IvanFuentes en:pixup\Fri May 20 15:04:05 2022) mysql> desc artista;
++-------------+--------------------+------+-----+---------+----------------+
+| Field       | Type               | Null | Key | Default | Extra          |
++-------------+--------------------+------+-----+---------+----------------+
+| id_artista  | mediumint unsigned | NO   | PRI | NULL    | auto_increment |
+| nombre      | varchar(100)       | NO   | UNI | NULL    |                |
+| descripcion | text               | YES  |     | NULL    |                |
++-------------+--------------------+------+-----+---------+----------------+
+3 rows in set (0.00 sec)
+
+(IvanFuentes en:pixup\Fri May 20 15:05:00 2022) mysql> select 'Artistas' as Tabla,
+    -> count(distinct id_artista),
+    -> count(distinct case when id_cancion is null then id_artista end)
+    -> from artista as a
+    -> left join disco_cancion as dc using(id_artista);
++----------+----------------------------+------------------------------------------------------------------+
+| Tabla    | count(distinct id_artista) | count(distinct case when id_cancion is null then id_artista end) |
++----------+----------------------------+------------------------------------------------------------------+
+| Artistas |                        365 |                                                              209 |
++----------+----------------------------+------------------------------------------------------------------+
+1 row in set (0.01 sec)
+
+(IvanFuentes en:pixup\Fri May 20 15:06:14 2022) mysql> concat(
+    -> 'Tiene ',
+    -> count(distinct id_artista),
+    -> ' registros de los caules ',
+    -> count(distinct case when id_cancion is null then id_artista end),
+    -> ' no tienen discos'
+    -> ) as Detalles
+    -> from artista as a
+    -> left join disco_cancion as dc using(id_artista);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'concat(
+'Tiene ',
+count(distinct id_artista),
+' registros de los caules ',
+count' at line 1
+(IvanFuentes en:pixup\Fri May 20 15:07:31 2022) mysql> select 'Artistas' as Tabla,
+    -> concat(
+    -> 'Tiene ',
+    -> count(distinct id_artista),
+    -> ' registros de los cuales ',
+    -> count(distinct case when id_cancion is null then id_artista end),
+    -> ' no tienen discos'
+    -> ) as Detalles
+    -> from artista as a
+    -> left join disco_cancion as dc using(id_artista);
++----------+--------------------------------------------------------+
+| Tabla    | Detalles                                               |
++----------+--------------------------------------------------------+
+| Artistas | Tiene 365 registros de los cuales 209 no tienen discos |
++----------+--------------------------------------------------------+
+1 row in set (0.00 sec)
+
+(IvanFuentes en:pixup\Fri May 20 15:08:49 2022) mysql> select 'Géneros musicales' as Tabla,
+    -> concat('Tiene ',
+    -> count(distinct id_genero),
+    -> ' registros de los cuales ',
+    -> count(distinct(case when id_cancion is null then id_genero end)),
+    -> ' no han sido ultilizados') as Detalles
+    -> from genero
+    -> left join disco_cancion using(id_genero)
+    -> union
+    -> select 'Idiomas' as Tabla,
+    -> concat('Tiene ',
+    -> count(distinct i.id_idioma),
+    -> ' registros de los cuales ',
+    -> count(distinct(case when id_cancion is null then id_idioma end)),
+    -> ' no han sido asignados') as Detalles
+    -> from idioma as i
+    -> left join disco_cancion as dc using(id_idioma);
++--------------------+------------------------------------------------------------+
+| Tabla              | Detalles                                                   |
++--------------------+------------------------------------------------------------+
+| Géneros musicales  | Tiene 30 registros de los cuales 7 no han sido ultilizados |
+| Idiomas            | Tiene 30 registros de los cuales 22 no han sido asignados  |
++--------------------+------------------------------------------------------------+
+2 rows in set (0.00 sec)
+
+(IvanFuentes en:pixup\Fri May 20 15:09:42 2022) mysql> select 'Géneros musicales' as Tabla,
+    -> concat('Tiene ',
+    -> count(distinct id_genero),
+    -> ' registros de los cuales ',
+    -> count(distinct(case when id_cancion is null then id_genero end)),
+    -> ' no han sido ultilizados') as Detalles
+    -> from genero
+    -> left join disco_cancion using(id_genero)
+    -> union
+    -> select 'Idiomas' as Tabla,
+    -> concat('Tiene ',
+    -> count(distinct i.id_idioma),
+    -> ' registros de los cuales ',
+    -> count(distinct(case when id_cancion is null then id_idioma end)),
+    -> ' no han sido asignados') as Detalles
+    -> from idioma as i
+    -> left join disco_cancion as dc using(id_idioma)
+    -> union
+    -> select 'Disco' as Tabla,
+    -> concat('Tiene ',
+    -> count(distinct id_disco),
+    -> ' registros de los cuales ',
+    -> count(distinct (case when id_cancion is null then id_disco end)),
+    -> ' no tienen canciones'
+    -> ) as detalles
+    -> from disco as d
+    -> left join disco_cancion as dc using(id_disco);
++--------------------+------------------------------------------------------------+
+| Tabla              | Detalles                                                   |
++--------------------+------------------------------------------------------------+
+| Géneros musicales  | Tiene 30 registros de los cuales 7 no han sido ultilizados |
+| Idiomas            | Tiene 30 registros de los cuales 22 no han sido asignados  |
+| Disco              | Tiene 341 registros de los cuales 178 no tienen canciones  |
++--------------------+------------------------------------------------------------+
+3 rows in set (0.00 sec)
+
+(IvanFuentes en:pixup\Fri May 20 15:10:26 2022) mysql> select 'Géneros musicales' as Tabla,
+    -> concat('Tiene ',
+    -> count(distinct id_genero),
+    -> ' registros de los cuales ',
+    -> count(distinct(case when id_cancion is null then id_genero end)),
+    -> ' no han sido ultilizados') as Detalles
+    -> from genero
+    -> left join disco_cancion using(id_genero)
+    -> union
+    -> select 'Idiomas' as Tabla,
+    -> concat('Tiene ',
+    -> count(distinct i.id_idioma),
+    -> ' registros de los cuales ',
+    -> count(distinct(case when id_cancion is null then id_idioma end)),
+    -> ' no han sido asignados') as Detalles
+    -> from idioma as i
+    -> left join disco_cancion as dc using(id_idioma)
+    -> union
+    -> select 'Discos' as Tabla,
+    -> concat('Tiene ',
+    -> count(distinct id_disco),
+    -> ' registros de los cuales ',
+    -> count(distinct (case when id_cancion is null then id_disco end)),
+    -> ' no tienen canciones'
+    -> ) as detalles
+    -> from disco as d
+    -> left join disco_cancion as dc using(id_disco);
++--------------------+------------------------------------------------------------+
+| Tabla              | Detalles                                                   |
++--------------------+------------------------------------------------------------+
+| Géneros musicales  | Tiene 30 registros de los cuales 7 no han sido ultilizados |
+| Idiomas            | Tiene 30 registros de los cuales 22 no han sido asignados  |
+| Discos             | Tiene 341 registros de los cuales 178 no tienen canciones  |
++--------------------+------------------------------------------------------------+
+3 rows in set (0.00 sec)
+
+(IvanFuentes en:pixup\Fri May 20 15:11:37 2022) mysql> select 'Géneros musicales' as Tabla,
+    -> concat('Tiene ',
+    -> count(distinct id_genero),
+    -> ' registros de los cuales ',
+    -> count(distinct(case when id_cancion is null then id_genero end)),
+    -> ' no han sido ultilizados') as Detalles
+    -> from genero
+    -> left join disco_cancion using(id_genero)
+    -> union
+    -> select 'Idiomas' as Tabla,
+    -> concat('Tiene ',
+    -> count(distinct i.id_idioma),
+    -> ' registros de los cuales ',
+    -> count(distinct(case when id_cancion is null then id_idioma end)),
+    -> ' no han sido asignados') as Detalles
+    -> from idioma as i
+    -> left join disco_cancion as dc using(id_idioma)
+    -> union
+    -> select 'Discos' as Tabla,
+    -> concat('Tiene ',
+    -> count(distinct id_disco),
+    -> ' registros de los cuales ',
+    -> count(distinct (case when id_cancion is null then id_disco end)),
+    -> ' no tienen canciones'
+    -> ) as detalles
+    -> from disco as d
+    -> left join disco_cancion as dc using(id_disco)
+    -> union
+    -> select 'Canciones' as Tabla,
+    -> concat(
+    -> 'Tiene ',
+    -> count(distinct id_cancion),
+    -> ' registros de los cuales ',
+    -> count(distinct case when id_disco is null then id_cancion end),
+    -> ' no tienen disco'
+    -> ) as Detalles
+    -> from cancion as c
+    -> left join disco_cancion as dc using(id_cancion);
++--------------------+------------------------------------------------------------+
+| Tabla              | Detalles                                                   |
++--------------------+------------------------------------------------------------+
+| Géneros musicales  | Tiene 30 registros de los cuales 7 no han sido ultilizados |
+| Idiomas            | Tiene 30 registros de los cuales 22 no han sido asignados  |
+| Discos             | Tiene 341 registros de los cuales 178 no tienen canciones  |
+| Canciones          | Tiene 428 registros de los cuales 202 no tienen disco      |
++--------------------+------------------------------------------------------------+
+4 rows in set (0.00 sec)
+
+(IvanFuentes en:pixup\Fri May 20 15:12:23 2022) mysql> select 'Géneros musicales' as Tabla,
+    -> concat('Tiene ',
+    -> count(distinct id_genero),
+    -> ' registros de los cuales ',
+    -> count(distinct(case when id_cancion is null then id_genero end)),
+    -> ' no han sido ultilizados') as Detalles
+    -> from genero
+    -> left join disco_cancion using(id_genero)
+    -> union
+    -> select 'Idiomas' as Tabla,
+    -> concat('Tiene ',
+    -> count(distinct i.id_idioma),
+    -> ' registros de los cuales ',
+    -> count(distinct(case when id_cancion is null then id_idioma end)),
+    -> ' no han sido asignados') as Detalles
+    -> from idioma as i
+    -> left join disco_cancion as dc using(id_idioma)
+    -> union
+    -> select 'Discos' as Tabla,
+    -> concat('Tiene ',
+    -> count(distinct id_disco),
+    -> ' registros de los cuales ',
+    -> count(distinct (case when id_cancion is null then id_disco end)),
+    -> ' no tienen canciones'
+    -> ) as detalles
+    -> from disco as d
+    -> left join disco_cancion as dc using(id_disco)
+    -> union
+    -> select 'Canciones' as Tabla,
+    -> concat(
+    -> 'Tiene ',
+    -> count(distinct id_cancion),
+    -> ' registros de los cuales ',
+    -> count(distinct case when id_disco is null then id_cancion end),
+    -> ' no tienen disco'
+    -> ) as Detalles
+    -> from cancion as c
+    -> left join disco_cancion as dc using(id_cancion)
+    -> union
+    -> select 'Artistas' as Tabla,
+    -> concat(
+    -> 'Tiene ',
+    -> count(distinct id_artista),
+    -> ' registros de los cuales ',
+    -> count(distinct case when id_cancion is null then id_artista end),
+    -> ' no tienen discos'
+    -> ) as Detalles
+    -> from artista as a
+    -> left join disco_cancion as dc using(id_artista);
++--------------------+------------------------------------------------------------+
+| Tabla              | Detalles                                                   |
++--------------------+------------------------------------------------------------+
+| Géneros musicales  | Tiene 30 registros de los cuales 7 no han sido ultilizados |
+| Idiomas            | Tiene 30 registros de los cuales 22 no han sido asignados  |
+| Discos             | Tiene 341 registros de los cuales 178 no tienen canciones  |
+| Canciones          | Tiene 428 registros de los cuales 202 no tienen disco      |
+| Artistas           | Tiene 365 registros de los cuales 209 no tienen discos     |
++--------------------+------------------------------------------------------------+
+5 rows in set (0.01 sec)
+
+(IvanFuentes en:pixup\Fri May 20 15:13:53 2022) mysql> drop database if exists examen2IBFT;
+Query OK, 7 rows affected (0.12 sec)
+
+(IvanFuentes en:pixup\Fri May 20 15:15:17 2022) mysql> create database examen2IBFT;
+Query OK, 1 row affected (0.01 sec)
+
+(IvanFuentes en:pixup\Fri May 20 15:15:29 2022) mysql> use examen2IBFT;
+Database changed
+(IvanFuentes en:examen2IBFT\Fri May 20 15:15:39 2022) mysql> source C:\Users\Baruch\Downloads\datos_examen2.sql
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.01 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected, 6 warnings (0.03 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 118 rows affected (0.01 sec)
+Records: 118  Duplicates: 0  Warnings: 0
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.03 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 32 rows affected (0.01 sec)
+Records: 32  Duplicates: 0  Warnings: 0
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.03 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 500 rows affected (0.01 sec)
+Records: 500  Duplicates: 0  Warnings: 0
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.03 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 2456 rows affected (0.04 sec)
+Records: 2456  Duplicates: 0  Warnings: 0
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected, 1 warning (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+(IvanFuentes en:examen2IBFT\Fri May 20 15:15:47 2022) mysql> show tables;
++-----------------------+
+| Tables_in_examen2ibft |
++-----------------------+
+| autos                 |
+| estados               |
+| libros                |
+| municipios            |
++-----------------------+
+4 rows in set (0.01 sec)
+
+(IvanFuentes en:examen2IBFT\Fri May 20 15:18:30 2022) mysql> create table peliculas(
+    -> id int unsigned not null auto_increment primary key,
+    -> titulo varchar(200) not null unique,
+    -> anio int not null);
+Query OK, 0 rows affected (0.04 sec)
+
+(IvanFuentes en:examen2IBFT\Fri May 20 15:18:42 2022) mysql> create table generos(
+    -> id int unsigned not null auto_increment primary key,
+    -> nombre varchar(100) not null unique
+    -> );
+Query OK, 0 rows affected (0.04 sec)
+
+(IvanFuentes en:examen2IBFT\Fri May 20 15:19:12 2022) mysql> create table peli_genero(
+    -> id_peli int unsigned not null,
+    -> id_genero int unsigned not null,
+    -> primary key(id_peli, id_genero),
+    -> constraint fk_peli_t foreign key(id_peli) references peliculas(id),
+    -> constraint fk_genero_t foreign key(id_genero) references generos(id)
+    -> );
+Query OK, 0 rows affected (0.04 sec)
+
+(IvanFuentes en:examen2IBFT\Fri May 20 15:20:14 2022) mysql> desc peliculas;
++--------+--------------+------+-----+---------+----------------+
+| Field  | Type         | Null | Key | Default | Extra          |
++--------+--------------+------+-----+---------+----------------+
+| id     | int unsigned | NO   | PRI | NULL    | auto_increment |
+| titulo | varchar(200) | NO   | UNI | NULL    |                |
+| anio   | int          | NO   |     | NULL    |                |
++--------+--------------+------+-----+---------+----------------+
+3 rows in set (0.01 sec)
+
+(IvanFuentes en:examen2IBFT\Fri May 20 15:20:21 2022) mysql> desc generos;
++--------+--------------+------+-----+---------+----------------+
+| Field  | Type         | Null | Key | Default | Extra          |
++--------+--------------+------+-----+---------+----------------+
+| id     | int unsigned | NO   | PRI | NULL    | auto_increment |
+| nombre | varchar(100) | NO   | UNI | NULL    |                |
++--------+--------------+------+-----+---------+----------------+
+2 rows in set (0.00 sec)
+
+(IvanFuentes en:examen2IBFT\Fri May 20 15:20:27 2022) mysql> desc peli_genero;
++-----------+--------------+------+-----+---------+-------+
+| Field     | Type         | Null | Key | Default | Extra |
++-----------+--------------+------+-----+---------+-------+
+| id_peli   | int unsigned | NO   | PRI | NULL    |       |
+| id_genero | int unsigned | NO   | PRI | NULL    |       |
++-----------+--------------+------+-----+---------+-------+
+2 rows in set (0.00 sec)
+
+(IvanFuentes en:examen2IBFT\Fri May 20 15:20:33 2022) mysql> insert into generos(nombre) values('Aventura'),
+    -> ('Thriller'),
+    -> ('Sci-Fi'),
+    -> ('Fantasia'),
+    -> ('Drama'),
+    -> ('Romance'),
+    -> ('Comedia');insert into generos(nombre) values('Aventura'),
+Query OK, 7 rows affected (0.01 sec)
+Records: 7  Duplicates: 0  Warnings: 0
+
+    -> ('Thriller'),
+    -> ('Sci-Fi'),
+    -> ('Fantasia'),
+    -> ('Drama'),
+    -> ('Romance'),
+    -> ('Comedia');\c
+ERROR 1062 (23000): Duplicate entry 'Aventura' for key 'generos.nombre'
+(IvanFuentes en:examen2IBFT\Fri May 20 15:21:26 2022) mysql> insert into peliculas(titulo, anio) values
+    -> ('Supernova',2000),
+    -> ('Jumanji',1995),
+    -> ('28 days',2000),
+    -> ('Ordinary Miracle', 1978),
+    -> ('Our family wedding', 2010);
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+(IvanFuentes en:examen2IBFT\Fri May 20 15:22:05 2022) mysql> insert into peli_genero values 
+    -> (1,1),
+    -> (1,2),
+    -> (1,3),
+    -> (2,1),
+    -> (2,4),
+    -> (3,5),
+    -> (4,4),
+    -> (4,6),
+    -> (5,7);
+Query OK, 9 rows affected (0.01 sec)
+Records: 9  Duplicates: 0  Warnings: 0
+
+(IvanFuentes en:examen2IBFT\Fri May 20 15:22:59 2022) mysql> select * from peliculas;
++----+--------------------+------+
+| id | titulo             | anio |
++----+--------------------+------+
+|  1 | Supernova          | 2000 |
+|  2 | Jumanji            | 1995 |
+|  3 | 28 days            | 2000 |
+|  4 | Ordinary Miracle   | 1978 |
+|  5 | Our family wedding | 2010 |
++----+--------------------+------+
+5 rows in set (0.01 sec)
+
+(IvanFuentes en:examen2IBFT\Fri May 20 15:23:11 2022) mysql> select * from genenero;
+ERROR 1146 (42S02): Table 'examen2ibft.genenero' doesn't exist
+(IvanFuentes en:examen2IBFT\Fri May 20 15:23:17 2022) mysql> select * from genero;
+ERROR 1146 (42S02): Table 'examen2ibft.genero' doesn't exist
+(IvanFuentes en:examen2IBFT\Fri May 20 15:23:29 2022) mysql> select * from generos;
++----+----------+
+| id | nombre   |
++----+----------+
+|  1 | Aventura |
+|  7 | Comedia  |
+|  5 | Drama    |
+|  4 | Fantasia |
+|  6 | Romance  |
+|  3 | Sci-Fi   |
+|  2 | Thriller |
++----+----------+
+7 rows in set (0.01 sec)
+
+(IvanFuentes en:examen2IBFT\Fri May 20 15:23:40 2022) mysql> select * from peli_genero;
++---------+-----------+
+| id_peli | id_genero |
++---------+-----------+
+|       1 |         1 |
+|       2 |         1 |
+|       1 |         2 |
+|       1 |         3 |
+|       2 |         4 |
+|       4 |         4 |
+|       3 |         5 |
+|       4 |         6 |
+|       5 |         7 |
++---------+-----------+
+9 rows in set (0.01 sec)
+
+(IvanFuentes en:examen2IBFT\Fri May 20 15:23:46 2022) mysql> select p.titulo, 
+    -> p.anio as año,
+    -> group_concat(g.nombre separator ' | ' ) as generos
+    -> from peliculas as p
+    -> join peli_genero as pg on pg.id_peli= p.id
+    -> join generos as g on pg.id_genero = g.id
+    -> group by 1
+    -> order by p.id;
++--------------------+------+------------------------------+
+| titulo             | año  | generos                      |
++--------------------+------+------------------------------+
+| Supernova          | 2000 | Aventura | Sci-Fi | Thriller |
+| Jumanji            | 1995 | Aventura | Fantasia          |
+| 28 days            | 2000 | Drama                        |
+| Ordinary Miracle   | 1978 | Fantasia | Romance           |
+| Our family wedding | 2010 | Comedia                      |
++--------------------+------+------------------------------+
+5 rows in set (0.00 sec)
+
+(IvanFuentes en:examen2IBFT\Fri May 20 15:24:25 2022) mysql> select p.titulo, 
+    -> p.anio as año,
+    -> group_concat(g.nombre order by g.id separator ' | ' ) as generos
+    -> from peliculas as p
+    -> join peli_genero as pg on pg.id_peli= p.id
+    -> join generos as g on pg.id_genero = g.id
+    -> group by 1
+    -> order by p.id;
++--------------------+------+------------------------------+
+| titulo             | año  | generos                      |
++--------------------+------+------------------------------+
+| Supernova          | 2000 | Aventura | Thriller | Sci-Fi |
+| Jumanji            | 1995 | Aventura | Fantasia          |
+| 28 days            | 2000 | Drama                        |
+| Ordinary Miracle   | 1978 | Fantasia | Romance           |
+| Our family wedding | 2010 | Comedia                      |
++--------------------+------+------------------------------+
+5 rows in set (0.00 sec)
+
+(IvanFuentes en:examen2IBFT\Fri May 20 15:25:14 2022) mysql> update autos set color = concat(substr(color,1,1),lcase(substr(color,2,12)));
+Query OK, 118 rows affected (0.02 sec)
+Rows matched: 118  Changed: 118  Warnings: 0
+
+(IvanFuentes en:examen2IBFT\Fri May 20 15:25:27 2022) mysql> delete 
+    -> from autos
+    -> where unidad like '%piel%' and modelo = 2010 and 
+    -> (color like 'Rojo%' or color like 'Gris%');
+Query OK, 14 rows affected (0.01 sec)
+
+(IvanFuentes en:examen2IBFT\Fri May 20 15:26:10 2022) mysql> select id, titulo, autor, puntaje
+    -> from libros
+    -> where autor = 'Isabel Allende' and 
+    -> (length(titulo)>5 and length(titulo)<20)
+    -> order by 2 desc;
++-----+---------------------+----------------+---------+
+| id  | titulo              | autor          | puntaje |
++-----+---------------------+----------------+---------+
+| 324 | Retrato en sepia    | Isabel Allende |      36 |
+| 152 | Inés del alma mía   | Isabel Allende |      80 |
+| 234 | El plan infinito    | Isabel Allende |      58 |
+| 375 | De amor y de sombra | Isabel Allende |      23 |
++-----+---------------------+----------------+---------+
+4 rows in set (0.01 sec)
+
+(IvanFuentes en:examen2IBFT\Fri May 20 15:26:39 2022) mysql> select * 
+    -> from libros
+    -> where titulo like '% dia%' or titulo like '%noche%'
+    -> order by 2;
++-----+---------------------------------------------+-------------------------+---------+
+| id  | titulo                                      | autor                   | puntaje |
++-----+---------------------------------------------+-------------------------+---------+
+| 226 | Buenos días tristeza                        | Françoise Sagan         |      60 |
+| 402 | El curioso incidente del perro a medianoche | Matt Hadom              |      18 |
+| 391 | El día de la langosta                       | Nathanael West          |      20 |
+| 151 | Hijos de la medianoche                      | Salman Rushdie          |      80 |
+| 115 | La espuma de los días                       | Boris Vian              |      91 |
+| 260 | La suma de los días                         | Isabel Allende          |      51 |
+| 440 | La vuelta al mundo en 80 días               | Julio Verne             |      12 |
+| 148 | Las mil y una noches                        | Anónimo                 |      81 |
+| 232 | Noche                                       | Elie Wiesel             |      59 |
+| 401 | Si una noche de invierno un viajero         | Italo Calvino           |      19 |
+|  57 | Viaje al fin de la noche                    | Louis Ferdinand Céline  |     151 |
++-----+---------------------------------------------+-------------------------+---------+
+11 rows in set (0.00 sec)
+
+(IvanFuentes en:examen2IBFT\Fri May 20 15:26:59 2022) mysql> select e.cve_edo, 
+    -> e.estado as Estado, 
+    -> lpad(format(mm.pobla,0),length('Población femenina'), ' ')as 'Población femenina'
+    -> from estados as e
+    -> join (select clave_edo as cve_edo, sum(pob_fem) as pobla
+    -> from municipios 
+    -> group by 1
+    -> having sum(pob_fem)  = (select min(fem)
+    -> from (select clave_edo, sum(pob_fem) as fem from municipios group by 1) as r)
+    -> ) as mm using(cve_edo);
++---------+---------------------+---------------------+
+| cve_edo | Estado              | Población femenina  |
++---------+---------------------+---------------------+
+| 03      | Baja California Sur |             311,593 |
++---------+---------------------+---------------------+
+1 row in set (0.02 sec)
+
+(IvanFuentes en:examen2IBFT\Fri May 20 15:29:07 2022) mysql> use pixup;
+Database changed
+(IvanFuentes en:pixup\Fri May 20 15:29:25 2022) mysql> select 
+    -> id_disco, 
+    -> titulo as Disco, 
+    -> count(distinct id_artista) as 'Num. máximo de artistas'
+    -> from disco
+    -> join disco_cancion using(id_disco)
+    -> group by 1
+    -> having count(distinct id_artista)=(select max(artes)
+    -> from (select id_disco, count(distinct id_artista) as artes
+    -> from disco
+    -> join disco_cancion using(id_disco)
+    -> group by 1) as gene);
++----------+-----------------------+--------------------------+
+| id_disco | Disco                 | Num. máximo de artistas  |
++----------+-----------------------+--------------------------+
+|      130 | Tributo a José José   |                        8 |
++----------+-----------------------+--------------------------+
+1 row in set (0.01 sec)
+
+(IvanFuentes en:pixup\Fri May 20 15:30:55 2022) mysql> select 
+    -> id_disco, 
+    -> titulo as Disco, 
+    -> count(distinct id_artista) as 'Num. máximo de artistas'
+    -> from disco
+    -> join disco_cancion using(id_disco)
+    -> group by 1
+    -> having count(distinct id_artista)=(select max(artes)
+    -> from (select id_disco, count(distinct id_artista) as artes
+    -> from disco
+    -> join disco_cancion using(id_disco)
+    -> group by 1) as gene);
++----------+-----------------------+--------------------------+
+| id_disco | Disco                 | Num. máximo de artistas  |
++----------+-----------------------+--------------------------+
+|      130 | Tributo a José José   |                        8 |
++----------+-----------------------+--------------------------+
+1 row in set (0.00 sec)
+
+(IvanFuentes en:pixup\Fri May 20 15:32:03 2022) mysql> select 'Géneros musicales' as Tabla,
+    -> concat('Tiene ',
+    -> count(distinct id_genero),
+    -> ' registros de los cuales ',
+    -> count(distinct(case when id_cancion is null then id_genero end)),
+    -> ' no han sido ultilizados') as Detalles
+    -> from genero
+    -> left join disco_cancion using(id_genero)
+    -> union
+    -> select 'Idiomas' as Tabla,
+    -> concat('Tiene ',
+    -> count(distinct i.id_idioma),
+    -> ' registros de los cuales ',
+    -> count(distinct(case when id_cancion is null then id_idioma end)),
+    -> ' no han sido asignados') as Detalles
+    -> from idioma as i
+    -> left join disco_cancion as dc using(id_idioma)
+    -> union
+    -> select 'Discos' as Tabla,
+    -> concat('Tiene ',
+    -> count(distinct id_disco),
+    -> ' registros de los cuales ',
+    -> count(distinct (case when id_cancion is null then id_disco end)),
+    -> ' no tienen canciones'
+    -> ) as detalles
+    -> from disco as d
+    -> left join disco_cancion as dc using(id_disco)
+    -> union
+    -> select 'Canciones' as Tabla,
+    -> concat(
+    -> 'Tiene ',
+    -> count(distinct id_cancion),
+    -> ' registros de los cuales ',
+    -> count(distinct case when id_disco is null then id_cancion end),
+    -> ' no tienen disco'
+    -> ) as Detalles
+    -> from cancion as c
+    -> left join disco_cancion as dc using(id_cancion)
+    -> union
+    -> select 'Artistas' as Tabla,
+    -> concat(
+    -> 'Tiene ',
+    -> count(distinct id_artista),
+    -> ' registros de los cuales ',
+    -> count(distinct case when id_cancion is null then id_artista end),
+    -> ' no tienen discos'
+    -> ) as Detalles
+    -> from artista as a
+    -> left join disco_cancion as dc using(id_artista);
++--------------------+------------------------------------------------------------+
+| Tabla              | Detalles                                                   |
++--------------------+------------------------------------------------------------+
+| Géneros musicales  | Tiene 30 registros de los cuales 7 no han sido ultilizados |
+| Idiomas            | Tiene 30 registros de los cuales 22 no han sido asignados  |
+| Discos             | Tiene 341 registros de los cuales 178 no tienen canciones  |
+| Canciones          | Tiene 428 registros de los cuales 202 no tienen disco      |
+| Artistas           | Tiene 365 registros de los cuales 209 no tienen discos     |
++--------------------+------------------------------------------------------------+
+5 rows in set (0.02 sec)
+
+(IvanFuentes en:pixup\Fri May 20 15:36:42 2022) mysql> -- bye bye bye 
+(IvanFuentes en:pixup\Fri May 20 15:36:52 2022) mysql> notee
